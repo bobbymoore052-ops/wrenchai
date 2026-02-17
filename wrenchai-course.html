@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WrenchAI Training Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #FF6B00; --secondary: #1A1A1A; --accent: #FFD700; --gray: #6B6B6B; --light: #F5F5F5; }
+        body { font-family: 'Archivo', sans-serif; background: var(--secondary); color: var(--light); line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; background: #1F1F1F; box-shadow: 0 0 60px rgba(255,107,0,0.3); }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #CC5500 100%); padding: 40px; text-align: center; }
+        .header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 3.5em; letter-spacing: 0.1em; color: var(--secondary); margin-bottom: 10px; }
+        .progress-bar { height: 10px; background: rgba(0,0,0,0.3); position: relative; }
+        .progress-fill { height: 100%; background: var(--accent); transition: width 0.5s ease; width: 0%; box-shadow: 0 0 20px var(--accent); }
+        .content { padding: 50px; }
+        .lesson { display: none; animation: fadeIn 0.5s ease; }
+        .lesson.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .lesson h2 { font-family: 'Bebas Neue', sans-serif; color: var(--primary); font-size: 2.8em; margin-bottom: 25px; letter-spacing: 0.05em; }
+        .lesson p { font-size: 1.15em; color: var(--light); margin-bottom: 20px; }
+        .callout { background: rgba(255,107,0,0.1); border-left: 5px solid var(--primary); padding: 25px; margin: 30px 0; }
+        .example-box { background: rgba(255,215,0,0.08); border: 2px solid var(--accent); padding: 25px; margin: 30px 0; }
+        .navigation { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 2px solid rgba(255,107,0,0.3); gap: 20px; }
+        .nav-button { padding: 18px 45px; font-family: 'Bebas Neue', sans-serif; font-size: 1.3em; letter-spacing: 0.1em; border: 3px solid var(--primary); background: var(--primary); color: var(--secondary); cursor: pointer; transition: all 0.3s ease; flex: 1; }
+        .nav-button:disabled { opacity: 0.3; cursor: not-allowed; }
+        .nav-button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+        .prev-button { background: transparent; color: var(--primary); }
+        .trophy { font-size: 120px; animation: bounce 2s infinite; text-align: center; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WRENCHAI</h1>
+            <p style="font-size: 1.3em; color: rgba(26,26,26,0.8); font-weight: 600;">AI Training for Automotive Professionals</p>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+        <div class="content">
+            <div class="lesson active" data-lesson="1">
+                <h2>Lesson 1: Why Every Mechanic Needs AI</h2>
+                <p>Modern vehicles have more computing power than the spaceship that landed on the moon. That changes everything about how you diagnose and fix them.</p>
+                <div class="callout">
+                    <strong style="color: var(--primary); font-size: 1.2em;">Here's the deal:</strong> A 2024 vehicle has 100+ sensors, 50+ computers, and millions of lines of code. Traditional tools can't handle that complexity. AI-powered tools can.
+                </div>
+                <p><strong>What is AI?</strong> Software that learns patterns from data. Instead of following rigid rules, it adapts and improves over time.</p>
+                <div class="example-box">
+                    <strong>Shop Scenario:</strong> Customer comes in with check engine light. AI scan tool analyzes code + vehicle history + 10,000 similar cases. Immediately suggests most likely cause. You find it in 5 minutes instead of 50.
+                </div>
+            </div>
+            <div class="lesson" data-lesson="2">
+                <h2>Lesson 2: How AI Diagnostic Tools Work</h2>
+                <p>You don't need to be a programmer. But understanding how AI works makes you better at using it.</p>
+                <div class="callout">
+                    <strong style="color: var(--primary);">The Three-Step Process:</strong><br>
+                    1. Collect data from sensors<br>
+                    2. Find patterns in millions of past repairs<br>
+                    3. Predict most likely solution
+                </div>
+                <div class="example-box">
+                    Modern tools like Snap-on ZEUS don't just read codes. They say: "Based on 847 similar repairs, check downstream O2 sensor first (68% success rate)."
+                </div>
+            </div>
+            <div class="lesson" data-lesson="3">
+                <h2>Lesson 3: AI Tools You Can Use Tomorrow</h2>
+                <p>Here are AI tools already changing how mechanics work:</p>
+                <div class="callout">
+                    📱 <strong>AI Scan Tools</strong> - Snap-on ZEUS, Autel Ultra<br>
+                    📸 <strong>Visual Recognition</strong> - Photo of part, AI identifies it<br>
+                    📚 <strong>Smart Manuals</strong> - AI-powered AllData<br>
+                    💬 <strong>Customer Service</strong> - Chatbots handle scheduling 24/7
+                </div>
+                <p><strong>Pro Tip:</strong> Start with ONE AI tool this month. Master it. Then add another.</p>
+            </div>
+            <div class="lesson" data-lesson="4">
+                <div style="text-align: center; padding: 60px 20px;">
+                    <div class="trophy">🏆</div>
+                    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 3em; color: var(--primary); margin: 30px 0;">CONGRATULATIONS!</h2>
+                    <p style="font-size: 1.3em;">You've completed the WrenchAI demo!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(255,107,0,0.2) 0%, rgba(255,215,0,0.2) 100%); border: 3px solid var(--accent); padding: 40px; margin: 40px 0;">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5em; color: var(--accent); margin-bottom: 20px; text-align: center;">🎓 YOU'RE NOW AI-CERTIFIED</h3>
+                    <p style="text-align: center;">✓ Why AI matters for automotive repair<br>✓ How AI diagnostic tools work<br>✓ Practical tools you can use</p>
+                </div>
+                <div style="background: rgba(255,107,0,0.1); border: 3px solid var(--primary); padding: 40px; margin: 40px 0; text-align: center;">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5em; color: var(--primary);">READY FOR THE FULL COURSE?</h3>
+                    <p style="margin: 30px 0;">Complete course includes 5 in-depth lessons, quizzes, certification, and lifetime access.</p>
+                    <p style="font-family: 'Bebas Neue', sans-serif; font-size: 2em; color: var(--accent); margin-top: 30px;">$149 ONE-TIME</p>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="nav-button prev-button" onclick="previousLesson()" id="prevBtn" disabled>← Previous</button>
+                <button class="nav-button next-button" onclick="nextLesson()" id="nextBtn">Next Lesson →</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let currentLesson = 1;
+        const totalLessons = 4;
+        function updateProgress() {
+            const progress = ((currentLesson - 1) / (totalLessons - 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentLesson === 1;
+            document.getElementById('nextBtn').disabled = currentLesson === totalLessons;
+            if (currentLesson === totalLessons) {
+                document.getElementById('nextBtn').textContent = '🎉 Finish Demo';
+            }
+        }
+        function showLesson(lessonNum) {
+            document.querySelectorAll('.lesson').forEach(lesson => lesson.classList.remove('active'));
+            document.querySelector(`[data-lesson="${lessonNum}"]`).classList.add('active');
+            currentLesson = lessonNum;
+            updateProgress();
+            updateNavigation();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        function nextLesson() { if (currentLesson < totalLessons) showLesson(currentLesson + 1); }
+        function previousLesson() { if (currentLesson > 1) showLesson(currentLesson - 1); }
+        updateProgress();
+        updateNavigation();
+    </script>
+</body>
+</html>
